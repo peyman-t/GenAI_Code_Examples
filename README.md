@@ -7,7 +7,7 @@
 
 ## Overview
 
-8 easy-to-follow Python examples that cover the key applied topics from the Generative AI lecture. Designed for IT students without a strong math background — focused on **understanding concepts through code**, not on complex formulas.
+10 easy-to-follow Python examples that cover the key applied topics from the Generative AI lecture. Designed for IT students without a strong math background — focused on **understanding concepts through code**, not on complex formulas.
 
 ---
 
@@ -23,6 +23,8 @@
 | 6 | `06_embeddings_and_similarity.py` | Ch. 10 & 13 | Text embeddings, cosine similarity, semantic search |
 | 7 | `07_simple_rag.py` | Ch. 13 | Build a complete RAG system from scratch |
 | 8 | `08_evaluation_metrics.py` | Ch. 11 | BLEU, ROUGE, and semantic similarity explained |
+| 9 | `09_local_llm_ollama.py` | Ch. 15 | Run local LLMs (Llama 3, Phi, Mistral) using Ollama |
+| 10 | `10_huggingface_transformers.py` | Ch. 15 | Use pre-trained models for sentiment, NER, and more |
 
 ---
 
@@ -31,16 +33,18 @@
 ```bash
 # Install all dependencies at once
 pip install numpy matplotlib scikit-learn torch torchvision \
-            sentence-transformers rouge-score nltk anthropic openai
+            sentence-transformers rouge-score nltk anthropic openai \
+            requests ollama transformers
 ```
 
 **API keys** (only needed for examples 5 and 7):
+
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."   # Get from console.anthropic.com
 export OPENAI_API_KEY="sk-..."          # Get from platform.openai.com
 ```
 
-Examples 1–4, 6, and 8 work fully **without any API key**.
+Examples 1–4, 6, 8, 9, and 10 work fully **without any API key**.
 
 ---
 
@@ -51,17 +55,6 @@ Examples 1–4, 6, and 8 work fully **without any API key**.
 3. **How LLMs work in practice** → Example 3 (sampling) → Example 4 (prompting)
 4. **Building real applications** → Example 5 (APIs) → Example 6 (embeddings) → Example 7 (RAG)
 5. **How do we know if it's good?** → Example 8 (evaluation metrics)
+6. **Running models locally** → Example 9 (Ollama) → Example 10 (Hugging Face)
 
 ---
-
-## What's NOT Included (and Why)
-
-Some topics from the lecture are best understood conceptually rather than through code for this audience:
-
-- **VAE (full version):** Requires KL divergence math. Example 2 teaches the core idea with a plain autoencoder.
-- **GAN training:** Unstable, hard to debug, and results take long to appear. Best shown via pre-made demos.
-- **Self-attention from scratch:** Matrix math intensive. Better explained with the lecture diagrams.
-- **Positional encoding:** Sine/cosine formulas — conceptual understanding from slides is sufficient.
-- **Diffusion process:** Many denoising steps, complex loss function. Best shown with visual demos.
-
-The lecture slides cover these topics well at the conceptual level.
